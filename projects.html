@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects · Maheesha Jani</title>
+<meta name="claude:search" content="The projects page of a personal website for a neuroscientist: filter buttons (All, Research, Data and AI, Science writing) above a two-column grid of brief project cards, each with a title, dates, coloured category and status pills, one-line description and tool tags. Clean portfolio layout with light and dark mode.">
+<meta name="description" content="Projects by Maheesha Jani: an interactive heart rate variability explainer, a wearable stress analysis of the WESAD dataset, and EEG-fMRI thesis research.">
+<link rel="canonical" href="https://maheeshajani.github.io/projects.html">
+<meta property="og:site_name" content="Maheesha Jani">
+<meta property="og:url" content="https://maheeshajani.github.io/projects.html">
+<meta property="og:title" content="Maheesha Jani, cognitive neuroscientist">
+<meta property="og:description" content="Human research with EEG and wearables, neurotech and digital mental health.">
+<meta property="og:type" content="profile">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Maheesha Jani","jobTitle":"Research Coordinator, cognitive neuroscientist","worksFor":{"@type":"Organization","name":"Domayn (formerly Vibe Science)"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Maastricht University"},{"@type":"CollegeOrUniversity","name":"University of Alberta"}],"address":{"@type":"PostalAddress","addressLocality":"Shenzhen and Hong Kong"},"email":"mailto:maheeshajani1@gmail.com","sameAs":["https://www.linkedin.com/in/maheeshajani"],"knowsAbout":["Cognitive neuroscience","EEG","Wearables","Heart rate variability","Human participant research","Neurotechnology","Digital mental health","Science communication"]}
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#101413);--ink:light-dark(#14201e,#e8efed);--soft:light-dark(#5b6966,#9fb0ab);--line:light-dark(#e6e2da,#27302e);--panel:light-dark(#ffffff,#171d1c);--blue:light-dark(#0f6e66,#5fd0c3);--tint:light-dark(#d7ebe7,#1c3431)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,3.6vw,42px)}
+a{color:inherit;text-underline-offset:3px}
+.band{padding-block:clamp(40px,5vw,80px);padding-inline:max(5vw,18px)}
+.wrap{max-width:1100px;margin:0 auto}
+.eyebrow{font-size:14.5px;color:var(--soft);margin:0 0 14px}
+.fig{background:#fff;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.fig img{display:block;width:100%;height:auto}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btns a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;text-decoration:none;font-weight:600;font-size:15px;border:1.5px solid var(--ink)}
+.btns a.solid{background:var(--ink);color:var(--bg)}
+.btns a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+body{zoom:.75}
+@media(max-width:700px){body{zoom:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-inline:max(5vw,18px)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
+nav b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:21px;margin-right:auto;letter-spacing:-.01em}
+nav .links{display:flex;gap:24px;overflow-x:auto;font-size:15px;align-items:center}
+nav .links a{text-decoration:none;color:var(--ink);flex:none;padding-block:10px}
+nav .links a:hover,nav .links a:focus-visible{color:var(--blue)}
+nav .links a[aria-current=page]{color:var(--blue);font-weight:600;box-shadow:inset 0 -2px 0 var(--blue)}
+.tbtn{flex:none;width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);cursor:pointer}
+.tbtn svg{width:20px;height:20px}
+.tbtn .sun{display:none}
+:root[data-dark] .tbtn .sun{display:block}:root[data-dark] .tbtn .moon{display:none}
+.tbtn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+nav .links a.li{color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+</style>
+<nav><div class="wrap"><b><a href="index.html" style="text-decoration:none;color:inherit">Maheesha Jani</a></b><div class="links"><a href="projects.html" aria-current="page">Projects</a><a href="experience.html">Experience</a><button id="theme" class="tbtn" aria-label="Switch to dark mode"><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button></div></div></nav>
+
+<style>
+.ptitle{font-size:clamp(32px,3.4vw,42px)}
+.psub{color:var(--soft);font-size:16.5px;margin:14px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 26px}
+.filters button{font:inherit;font-size:15px;font-weight:600;min-height:44px;padding:0 20px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--soft);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.filters button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pc{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--blue);border-radius:6px;padding:22px 24px;display:flex;flex-direction:column}
+.pc .top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.pc h3{font-size:19px;letter-spacing:-.01em}
+.pc .when{color:var(--soft);font-size:15px;margin-top:4px}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{font-size:13px;font-weight:600;padding:4px 12px;border-radius:99px}
+.c-res{background:light-dark(#e3e8ff,#1f2650);color:light-dark(#2f45e6,#aab5ff)}
+.c-data{background:light-dark(#d6f5ee,#123a33);color:light-dark(#0b8068,#7fe0c8)}
+.c-wri{background:light-dark(#f6e3f5,#3a1d38);color:light-dark(#9a2c8f,#f0a6e6)}
+.s-dev{background:light-dark(#fdf0cf,#3d3112);color:light-dark(#a8590b,#f5c66a)}
+.s-done{background:light-dark(#dcf6e2,#16351f);color:light-dark(#177a3a,#8be0a4)}
+.s-plan{background:light-dark(#eceef2,#262a33);color:light-dark(#5f6672,#b4bac5)}
+.pc p{color:var(--soft);margin:16px 0 0;flex:1}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tg span{font-size:13px;padding:4px 10px;border-radius:6px;background:light-dark(#eef0f4,#1d2129)}
+.pc a{margin-top:16px;font-weight:600;font-size:15px;color:var(--blue)}
+.empty{color:var(--soft)}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="band"><div class="wrap">
+  <h1 class="ptitle">Projects</h1>
+  <p class="psub">Research, data and science writing.</p>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button id="f-all" data-f="all" aria-pressed="true">All</button>
+    <button id="f-res" data-f="res" aria-pressed="false">Research</button>
+    <button id="f-data" data-f="data" aria-pressed="false">Data and AI</button>
+    <button id="f-wri" data-f="wri" aria-pressed="false">Science writing</button>
+  </div>
+  <div class="cards" id="cards"></div>
+</div></main>
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CAT={res:['Research','c-res'],data:['Data and AI','c-data'],wri:['Science writing','c-wri']};
+const ST={dev:['In development','s-dev'],done:['Completed','s-done'],built:['Built','s-done'],plan:['Planned','s-plan'],on:['Ongoing','s-dev']};
+const P=[
+ {t:'What your HRV number actually means',c:'wri',s:'built',d:'2026',p:'Interactive explainer of heart rate variability, what moves it, and how accurate popular wearables really are.',g:['HTML','JavaScript','Heart rate variability'],a:'hrv.html'},
+ {t:'Can wearables detect stress?',c:'data',s:'dev',d:'2026 to present',p:'Detecting stress from heart rate, HRV and skin conductance in the public WESAD dataset.',g:['Python','scikit-learn','ECG','EDA']},
+ {t:'Universal Brain Model on EEG',c:'data',s:'plan',d:'2026',p:'Testing Meta\'s new brain foundation model on public EEG data against classic alpha power.',g:['Python','EEG','Foundation models']},
+ {t:'Neurotech human studies',c:'res',s:'on',d:'2026 to present',p:'Human studies with EEG and wearables for a light and sound stimulation wearable at Domayn.',g:['EEG','HRV','GSR','SOPs']},
+ {t:'EEG inside an MRI scanner',c:'res',s:'done',d:'2025',p:'Simultaneous EEG-fMRI study of memory confidence with 35 participants at the NeuroImaging Centre Mainz.',g:['EEG-fMRI','MATLAB','EEGLAB','FieldTrip','R']}
+];
+const box=document.getElementById('cards'),btns=[...document.querySelectorAll('.filters button')];
+function render(f){
+  const list=P.filter(x=>f==='all'||x.c===f);
+  box.innerHTML=list.length?list.map(x=>`<article class="pc"><div class="top"><div><h3>${esc(x.t)}</h3><div class="when">${esc(x.d)}</div></div><div class="pills"><span class="pill ${CAT[x.c][1]}">${CAT[x.c][0]}</span><span class="pill ${ST[x.s][1]}">${ST[x.s][0]}</span></div></div><p>${esc(x.p)}</p><div class="tg">${x.g.map(g=>`<span>${esc(g)}</span>`).join('')}</div>${x.a?`<a href="${esc(x.a)}">Open →</a>`:''}</article>`).join(''):'<p class="empty">Nothing here yet.</p>';
+  btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
+}
+btns.forEach(b=>b.addEventListener('click',()=>render(b.dataset.f)));
+render('all');
+}
+</script>
+<style>
+footer{border-top:1px solid var(--line);padding:40px max(5vw,18px) 48px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;justify-content:space-between;font-size:15.5px}
+footer .links{display:flex;flex-wrap:wrap;gap:10px 24px}
+footer a{text-decoration:none;color:var(--ink)}
+footer a:hover,footer a:focus-visible{color:var(--blue);text-decoration:underline}
+footer small{color:var(--soft);font-size:13.5px}
+</style>
+<footer id="contact"><div class="wrap">
+  <div class="links"><a href="mailto:maheeshajani1@gmail.com">maheeshajani1@gmail.com</a><a href="https://www.linkedin.com/in/maheeshajani">LinkedIn</a></div>
+  <small>© 2026 Maheesha Jani</small>
+</div></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const IM={};
+const P=[
+ {f:1,im:'hrv',alt:'Screenshot of the interactive HRV explainer showing beat-to-beat intervals rising and falling with breathing',k:'Science writing',d:'December 2026',h:'What your HRV number actually means',p:'An interactive explainer of heart rate variability: how RMSSD is calculated, what moves it, what\'s normal, and how accurate Oura, WHOOP, Garmin, Polar and Apple Watch really are. Move the breathing slider and watch the heartbeat respond.',a:['hrv.html','Read the explainer →']},
+ {im:'wear',alt:'Heart rate and skin conductance rising during a stress task',k:'In progress',d:'December 2026',h:'Can wearables really detect stress?',p:'Building heart rate, HRV and skin conductance features from raw signals in the public WESAD dataset, and testing whether simple models spot stress in people they\'ve never seen. Next: Meta\'s new Universal Brain Model on EEG.'},
+ {im:'topo',alt:'Illustrated EEG scalp map with electrode positions',k:'MSc thesis',d:'Mainz, Germany',h:'EEG inside an MRI scanner',p:'Helped run a simultaneous EEG-fMRI study of memory confidence with 35 participants at the NeuroImaging Centre, and analysed the EEG in EEGLAB, FieldTrip and R.'}
+];
+const G=document.getElementById('grid');if(G)G.innerHTML=P.map(x=>`<article class="proj${x.f?' feat':''}"><div class="fig"><img src="${IM[x.im]}" alt="${esc(x.alt)}"></div><div style="display:flex;flex-direction:column;gap:12px"><div class="meta"><span>${esc(x.k)}</span><span>${esc(x.d)}</span></div><h3>${esc(x.h)}</h3><p>${esc(x.p)}</p>${x.a?`<a class="go" href="${esc(x.a[0])}">${esc(x.a[1])}</a>`:''}</div></article>`).join('');
+const R=[
+ ['Edmonton','University of Alberta, Canada','BSc in Psychology with distinction. Educational assistant for children with autism and cerebral palsy, and academic tutor.'],
+ ['Perth','University of Western Australia','Queen Elizabeth II Diamond Jubilee Scholar. Designed questionnaires for a multi-site study on social determinants of health.'],
+ ['Maastricht','Maastricht University, Netherlands','MSc in Cognitive Neuroscience: emotion, memory, decision-making, EEG-fMRI methods and mental health interventions.'],
+ ['Mainz','NeuroImaging Centre, Germany','Thesis research recording EEG inside the MRI scanner with 35 participants.'],
+ ['Shenzhen + Hong Kong','Domayn (formerly Vibe Science)','Research Coordinator at a neurotech company: human studies with EEG and wearables, and science for product and marketing teams.']
+];
+const RT=document.getElementById('route');if(RT)RT.innerHTML=R.map(r=>`<div><b>${esc(r[0])}</b><span>${esc(r[1])}</span><p>${esc(r[2])}</p></div>`).join('');
+const SK=document.getElementById('skills');if(SK)SK.innerHTML=['Human participant research','EEG','Heart rate and HRV','Skin conductance','Study design and SOPs','Ethics and consent','Python','R','MATLAB','PsychoPy','Claude Code','Cursor'].map(s=>`<span>${esc(s)}</span>`).join('');
+const root=document.documentElement,tb=document.getElementById('theme'),mq=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':mq.matches;
+const sync=()=>{const d=isDark();if(d)root.setAttribute('data-dark','');else root.removeAttribute('data-dark');tb.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode')};
+tb.addEventListener('click',()=>{const t=isDark()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('theme',t)}catch(e){}sync()});
+mq.addEventListener('change',sync);
+new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']});
+sync();
+}
+</script>
+</body>
+</html>
