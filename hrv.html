@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What your HRV number means</title>
+<meta name="claude:search" content="An interactive science explainer about heart rate variability (HRV). A live chart shows simulated beat-to-beat intervals that change as the reader moves a breathing-rate slider and switches between calm and stressed, with the RMSSD value updating. It then covers how HRV is calculated, what changes it, typical values, how accurate consumer wearables are, and sources. Similar to an interactive health science article.">
+<meta name="description" content="An interactive explainer on heart rate variability: what HRV is, how RMSSD is calculated, what changes it, typical values, and how accurate wearables like Oura, WHOOP, Garmin, Polar and Apple Watch are. By Maheesha Jani, cognitive neuroscientist.">
+<script>try{var t=localStorage.getItem("theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17181a);--ink:light-dark(#1d1d21,#ececef);--soft:light-dark(#686870,#a6a6ae);--line:light-dark(#e7e5e6,#323236);--tint:light-dark(#fbf2f3,#24191b);--red:light-dark(#c8213a,#ff6b7f);--blue:light-dark(#2f6db3,#7fb2ee)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 Inter,system-ui,sans-serif;overflow-x:clip}
+main{max-width:760px;margin:0 auto;padding:0 max(22px,4vw) 64px}
+h1,h2,h3{line-height:1.15;margin:0;font-weight:700}
+h2{font-size:clamp(24px,3vw,30px);margin:56px 0 14px}
+p{margin:0 0 14px}
+a{color:inherit;text-underline-offset:3px}
+.soft{color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.top{padding-top:44px}
+.by{font-size:14.5px;color:var(--soft);margin:0 0 14px}
+.top h1{font-size:clamp(32px,5vw,44px);letter-spacing:-.01em}
+.top .lede{font-size:19px;margin:16px 0 0}
+</style>
+<header class="top">
+  <p class="by">Maheesha Jani · Cognitive neuroscientist · December 2026</p>
+  <h1>What your HRV number actually means</h1>
+  <p class="lede">Your watch or ring gives you a heart rate variability score every morning. Here's what it measures, what moves it, and how far you can trust it.</p>
+</header>
+
+<style>
+.lab{margin-top:30px;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--tint)}
+.read{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline}
+.read b{font-size:clamp(34px,5vw,46px);line-height:1;color:var(--red);font-variant-numeric:tabular-nums}
+.read span{display:block;font-size:14px;color:var(--soft)}
+#chart{width:100%;height:240px;display:block;margin:12px 0 6px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;margin-top:8px}
+.ctl label{font-size:15px;font-weight:600}
+.ctl input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.seg button{font:inherit;font-size:15px;border:0;background:none;color:var(--ink);padding:0 16px;min-height:44px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button:focus-visible,.ctl input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.cap{font-size:14px;color:var(--soft);margin:12px 0 0}
+@media(max-width:520px){.ctl{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="lab" aria-label="Interactive heartbeat simulation">
+  <div class="read">
+    <div><b id="rmssd">–</b><span>RMSSD, ms (your "HRV")</span></div>
+    <div><b id="hr" style="color:var(--ink)">–</b><span>heart rate, beats per minute</span></div>
+  </div>
+  <svg id="chart" role="img" aria-label="Time between heartbeats over 60 seconds, rising and falling with breathing"></svg>
+  <div class="ctl">
+    <label for="br">Breathing rate: <span id="brv">12</span> breaths per minute</label>
+    <div class="seg" role="group" aria-label="State"><button id="calm" aria-pressed="true">Calm</button><button id="stress" aria-pressed="false">Stressed</button></div>
+    <input id="br" type="range" min="4" max="20" step="1" value="12" aria-describedby="brv">
+  </div>
+  <p class="cap">Illustration with simulated data, not a real recording. The red line is the time between heartbeats; the pale band shows breathing in and out. Try slowing your breathing to 6 per minute, then switch to stressed.</p>
+</section>
+
+<h2>A healthy heart is not a metronome</h2>
+<p>Heart rate variability is the change in time between one heartbeat and the next. At 60 beats per minute your heart doesn't beat exactly once a second: one gap might be 0.95 seconds, the next 1.08. As one widely cited review puts it, "a healthy heart is not a metronome."</p>
+<p>A big part of that variation comes from breathing. When you breathe in, your heart speeds up a little. When you breathe out, it slows down. This rhythm is driven by the vagus nerve, part of the "rest and digest" side of your nervous system. More of it usually means your body is relaxed and able to adapt; less of it often means stress, illness, poor sleep or a heavy night.</p>
+
+<style>
+.calc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:18px 0}
+.calc div{border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.calc small{display:block;font-size:13px;color:var(--soft)}
+.calc .d{border-style:dashed;color:var(--red)}
+</style>
+<h2>How the number is calculated</h2>
+<p>Most wearables report <strong>RMSSD</strong>: the root mean square of successive differences. In plain words, it measures how much each gap between beats differs from the one before it.</p>
+<div class="calc" aria-label="Worked example">
+  <div>812<small>beat gap 1 (ms)</small></div><div>860<small>gap 2</small></div><div>835<small>gap 3</small></div><div>790<small>gap 4</small></div><div>826<small>gap 5</small></div>
+  <div class="d">—</div><div class="d">+48</div><div class="d">−25</div><div class="d">−45</div><div class="d">+36</div>
+</div>
+<p>Square each difference (2304, 625, 2025, 1296), take the average (1563) and then the square root: <strong>about 40 ms</strong>. A real measurement does the same over hundreds of beats, usually across a 5-minute window or a whole night.</p>
+<p class="soft">Apple Watch is an exception: it reports SDNN, a different measure of variation, so its numbers can't be compared directly with Oura, WHOOP or Garmin.</p>
+
+<style>
+.factors{display:grid;gap:12px;margin-top:8px}
+.factors div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:12px}
+.factors b{font-weight:700}
+.up{color:var(--blue)}.dn{color:var(--red)}
+</style>
+<h2>What moves it</h2>
+<div class="factors">
+  <div><b class="dn">Lower</b><p><strong>Alcohol.</strong> In a sleep lab study, drinking before bed raised night-time heart rate and suppressed HRV, more so at a higher dose. A 2026 study of nearly 21,000 wearable users found the same pattern in everyday life: more drinks, lower HRV that night.</p></div>
+  <div><b class="up">Higher</b><p><strong>Slow breathing.</strong> Breathing at about 6 breaths a minute lines the breathing rhythm up with the heart's own rhythm, so the beat gaps swing further. In a 2026 study (a preprint, not yet peer reviewed) RMSSD was markedly higher during slow paced breathing than during normal breathing.</p></div>
+  <div><b class="dn">Lower</b><p><strong>Less exercise.</strong> In a study of 212 college students, drinking more and exercising less were both linked to lower resting HRV.</p></div>
+  <div><b class="dn">Lower</b><p><strong>Stress.</strong> When the "fight or flight" side of your nervous system is active, the heart beats faster and more evenly, so the gaps vary less. Try it in the simulation above.</p></div>
+</div>
+
+<style>
+.norm{margin:18px 0 10px;position:relative;height:56px}
+.norm .track{position:absolute;left:0;right:0;top:22px;height:12px;border-radius:99px;background:var(--line)}
+.norm .band{position:absolute;top:22px;height:12px;border-radius:99px;background:var(--red);opacity:.85}
+.norm .mid{position:absolute;top:10px;width:2px;height:36px;background:var(--ink)}
+.norm span{position:absolute;top:40px;font-size:13px;color:var(--soft);transform:translateX(-50%);white-space:nowrap}
+</style>
+<h2>Is my number good?</h2>
+<p>For short 5-minute recordings in healthy adults, published norms put RMSSD at an average of about <strong>42 ms</strong>, with most studies between <strong>19 and 75 ms</strong>.</p>
+<div class="norm" aria-label="RMSSD range 19 to 75 milliseconds, average 42">
+  <div class="track"></div>
+  <div class="band" style="left:19%;width:56%"></div>
+  <div class="mid" style="left:42%"></div>
+  <span style="left:19%">19 ms</span><span style="left:42%">42 ms average</span><span style="left:75%">75 ms</span>
+</div>
+<p>But that range is wide for a reason. HRV differs a lot between people, and values from a 5-minute reading, a whole night and a full 24 hours aren't interchangeable. The most useful comparison is <strong>you against your own baseline</strong>, measured the same way, over weeks.</p>
+
+<style>
+.bars{display:grid;gap:10px;margin:18px 0 8px}
+.bars div{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:12px;align-items:center;font-size:15px}
+.bars i{display:block;height:14px;border-radius:99px;background:var(--blue)}
+.bars em{font-style:normal;font-variant-numeric:tabular-nums;text-align:right}
+</style>
+<h2>How accurate is your wearable?</h2>
+<p>A 2025 study had 13 healthy adults sleep with an ECG (the gold standard) and several wearables at once, for 536 nights in total. Agreement with the ECG for night-time HRV (1.0 would be perfect):</p>
+<div class="bars" id="bars"></div>
+<p class="soft" style="font-size:15px">Agreement is Lin's concordance coefficient. The axis starts at 0.8 so the differences are visible. Small sample of healthy adults; results may differ for other people and newer models.</p>
+<p>Two more things worth knowing. Night-time averages are much more reliable than a quick 5-minute reading, because movement ruins the signal from optical sensors. And in a separate study, Apple Watch HRV readings fell outside a ±10 ms equivalence margin against a chest strap. Across the field, one review found that fewer than 5% of consumer wearables have been formally validated for what they measure.</p>
+
+<style>
+.take{background:var(--tint);border-radius:16px;padding:22px 24px;margin-top:20px}
+.take ol{margin:0;padding-left:20px}
+.take li{margin:6px 0}
+</style>
+<h2>How to use your HRV</h2>
+<div class="take"><ol>
+  <li>Compare yourself with yourself, not with friends or published averages.</li>
+  <li>Look at the trend over one to two weeks, not a single morning.</li>
+  <li>Use the same device, worn the same way, and focus on the night-time value.</li>
+  <li>Don't compare numbers between brands: they may use different measures.</li>
+  <li>A low night is a nudge to rest, not a diagnosis. If you're worried about your heart, talk to a doctor.</li>
+</ol></div>
+
+<style>
+.src{font-size:14.5px;color:var(--soft);padding-left:20px}
+.src li{margin:8px 0}
+footer{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:14.5px;color:var(--soft)}
+</style>
+<h2>Sources</h2>
+<ol class="src">
+  <li>Shaffer F, Ginsberg JP (2017). <a href="https://doi.org/10.3389/fpubh.2017.00258">An overview of heart rate variability metrics and norms</a>. Frontiers in Public Health. Source of the norms (Nunan et al. short-term values).</li>
+  <li>Validation of nocturnal resting heart rate and heart rate variability in consumer wearables (2025). <a href="https://doi.org/10.14814/phy2.70527">Physiological Reports 13(16):e70527</a>.</li>
+  <li><a href="https://www.jmir.org/2022/1/e27487/">Accuracy assessment of Oura Ring nocturnal heart rate and heart rate variability</a> (2022). Journal of Medical Internet Research.</li>
+  <li><a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11478500/">The validity of Apple Watch Series 9 and Ultra 2 for serial measurements of heart rate variability and resting heart rate</a> (2024).</li>
+  <li>de Zambotti M et al. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7819834">Impact of evening alcohol consumption on nocturnal autonomic and cardiovascular function in adult men and women</a>./li>
+  <li><a href="https://doi.org/10.1371/journal.pdig.0001284">Real-world effects of alcohol on heart rate, sleep, and physical activity by age and sex</a> (2026). PLOS Digital Health.</li>
+  <li><a href="https://www.researchsquare.com/article/rs-11708607/v1">0.1 Hz paced breathing and HRV</a> (2026 preprint, Research Square).</li>
+  <li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3749321">Potential side effects of unhealthy lifestyle choices and health risks on basal and reactive heart rate variability in college drinkers</a>.</li>
+</ol>
+<footer>Written by Maheesha Jani. This explainer is for general education, not medical advice.</footer>
+</main>
+
+<script>
+{
+const svg=document.getElementById('chart'),br=document.getElementById('br'),brv=document.getElementById('brv');
+const bC=document.getElementById('calm'),bS=document.getElementById('stress');
+let stressed=false;
+function rng(seed){return()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}}
+function gauss(r){let u=0,v=0;while(!u)u=r();v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function simulate(rate,st){
+  const r=rng(7),base=st?690:860,amp=(st?30:100)/(1+((rate-6)/3)**2),noise=st?5:10,f=rate/60,beats=[];
+  let t=0;
+  while(t<60){const ibi=base+amp*Math.sin(2*Math.PI*f*t)+noise*gauss(r);beats.push({t,ibi});t+=ibi/1000}
+  let s=0;for(let i=1;i<beats.length;i++)s+=(beats[i].ibi-beats[i-1].ibi)**2;
+  const rmssd=Math.sqrt(s/(beats.length-1));
+  const hr=60000/(beats.reduce((a,b)=>a+b.ibi,0)/beats.length);
+  return{beats,rmssd,hr,f};
+}
+function draw(){
+  const rate=+br.value;brv.textContent=rate;
+  const {beats,rmssd,hr,f}=simulate(rate,stressed);
+  document.getElementById('rmssd').textContent=Math.round(rmssd);
+  document.getElementById('hr').textContent=Math.round(hr);
+  const W=svg.clientWidth||600,H=svg.clientHeight||240,pl=44,pr=8,pt=10,pb=26;
+  const lo=560,hi=1000,x=t=>pl+(W-pl-pr)*t/60,y=v=>pt+(H-pt-pb)*(1-(v-lo)/(hi-lo));
+  const cs=getComputedStyle(document.documentElement);
+  let out='';
+  const per=1/f;
+  for(let s=0;s<60;s+=per){const a=x(s),b=x(Math.min(60,s+per/2));out+=`<rect x="${a}" y="${pt}" width="${Math.max(0,b-a)}" height="${H-pt-pb}" fill="var(--blue)" opacity=".09"/>`}
+  [600,700,800,900,1000].forEach(v=>{out+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${pl-6}" y="${y(v)+4}" font-size="12" text-anchor="end" fill="var(--soft)">${v}</text>`});
+  [0,15,30,45,60].forEach(s=>{out+=`<text x="${x(s)}" y="${H-6}" font-size="12" text-anchor="middle" fill="var(--soft)">${s}s</text>`});
+  out+=`<polyline fill="none" stroke="var(--red)" stroke-width="2.2" stroke-linejoin="round" points="${beats.map(b=>x(b.t).toFixed(1)+','+y(b.ibi).toFixed(1)).join(' ')}"/>`;
+  out+=beats.map(b=>`<circle cx="${x(b.t).toFixed(1)}" cy="${y(b.ibi).toFixed(1)}" r="2.2" fill="var(--red)"/>`).join('');
+  out+=`<text x="${pl+4}" y="${pt+14}" font-size="12" fill="var(--soft)">ms between beats</text>`;
+  svg.innerHTML=out;
+}
+function setState(s){stressed=s;bC.setAttribute('aria-pressed',String(!s));bS.setAttribute('aria-pressed',String(s));draw()}
+br.addEventListener('input',draw);
+bC.addEventListener('click',()=>setState(false));
+bS.addEventListener('click',()=>setState(true));
+const ro=new ResizeObserver(draw);ro.observe(svg);
+const devs=[['Oura Gen 4',.99],['Oura Gen 3',.97],['WHOOP 4.0',.94],['Garmin Fenix 6',.87],['Polar Grit X Pro',.82]];
+document.getElementById('bars').innerHTML=devs.map(d=>`<div><span>${d[0]}</span><i style="width:${((d[1]-.8)/.2*100).toFixed(0)}%"></i><em>${d[1].toFixed(2)}</em></div>`).join('');
+draw();
+}
+</script>
+</body>
+</html>
